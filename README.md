@@ -1,32 +1,50 @@
+<h1 align="center">Restaurantto Server</h1>
+<h3 align="center">Spring Boot back end for a restaurant management and point-of-sale system</h3>
+
 <p align="center">
-  <img src="https://restaurantto-pdv.vercel.app/assets/logo.svg" alt="Logo do Restaurantto" width="100" height="100"/>
+  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
+  <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot" />
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
 </p>
 
-<h1 align="center">Restaurantto - a solução completa para seu restaurante!</h1>
-<h3 align="center">Versão Web - Back-End<h3>
-<br>
+REST API for Restaurantto, a management system for restaurants and snack bars: staff, suppliers, ingredients, data sheets (recipes), and financials. The web client is [Restaurantto-Web](https://github.com/HenriqueCosta05/Restaurantto-Web). Demo of the front end: [restaurantto-pdv.vercel.app](https://restaurantto-pdv.vercel.app/).
 
-<p align='center'>
-  <a href="https://restaurantto-pdv.vercel.app/">Site (Demo)</a>
-</p>
+**Status:** in development.
 
-<br>
+## How it works
 
-O Restauranto nasceu da necessidade de automatizar processos em restaurantes e lanchonetes. Este sistema de gerenciamento foi projetado especificamente para atender às demandas desse setor, aumentando a produtividade de todos os envolvidos no restaurante: desde o chefe de cozinha, que cria e disponibiliza as receitas no cardápio, até o cliente, que pode acessar o menu digital e fazer pedidos diretamente pelo sistema.
+![Sequence: login returns a JWT, later requests pass the security filter to controller, service and repository](.github/assets/request-flow.svg)
 
-## ⚗️ Tecnologias empregadas e funcionalidades
+## What it covers
 
-### Tecnologias
+| Base path | Area |
+| --- | --- |
+| `/api/users` | Login, staff accounts, roles, prospective customers |
+| `/api/products` | Suppliers and ingredients |
+| `/api/financials` | Expenses, revenues, cash flow |
 
-- [Java](https://dev.java/learn/)
-- [Spring Boot](https://docs.spring.io/spring-boot/index.html)
-- [PostgreSQL](https://www.postgresql.org/)
-- [Docker](https://www.docker.com/)
+There are also controllers for data sheets and for grouping data sheets and financial entries. Roles are `GERENTE` (manager), `CHEF` and `ADMIN`.
 
+## Running locally
 
-### Funcionalidades
-- [ ] Implementação de um servidor robusto, com tempo de resposta aceitável.
-- [ ] Gerenciamento de permissões baseado em hierarquias.
-- [ ] Gerenciamento de múltiplos restaurantes, utilizando multi-tenant.
-- [ ] Segurança e tratamento dos dados dos usuários, desde seu primeiro contato com o sistema.
-- [ ] Integração com API do Ifood, ampliando horizontes no tratamento de pedidos.
+Requires JDK 21 and a PostgreSQL database. The server listens on port 8081.
+
+```bash
+./mvnw spring-boot:run
+```
+
+Set these environment variables first:
+
+| Variable | Purpose |
+| --- | --- |
+| `POSTGRES_URL`, `POSTGRES_USERNAME`, `POSTGRES_PASSWORD` | Database connection |
+| `SECRET_KEY`, `ISSUER_REST` | JWT signing key and issuer |
+| `ADMIN_USER`, `ADMIN_PASSWORD` | Initial administrator |
+
+## Not implemented yet
+
+This is not ready for production: authorization on the account endpoints is incomplete.
+
+- Multi-tenant support for more than one restaurant
+- iFood integration
+- A container image (there is no Dockerfile)
